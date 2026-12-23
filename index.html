@@ -11,6 +11,7 @@
       --cabinet-red-dark: #5c101b;
       --gold: #f6c96b;
       --gold-soft: #ffe8a8;
+      --pine: #16382b;
       --cyan-glow: #4ce8ff;
       --text: #fff8eb;
     }
@@ -88,7 +89,6 @@
       align-items: flex-end;
       padding-bottom: 66px;
       font-size: 2rem;
-      z-index: 1;
     }
 
     .rail {
@@ -99,7 +99,6 @@
       height: 8px;
       border-radius: 999px;
       background: #d9e2ec;
-      z-index: 2;
     }
 
     .claw-assembly {
@@ -111,7 +110,6 @@
       flex-direction: column;
       align-items: center;
       z-index: 3;
-      pointer-events: none;
       will-change: left;
     }
 
@@ -141,6 +139,7 @@
       height: 22px;
       background: #e2e8f0;
       border-radius: 0 0 8px 8px;
+      transition: transform 0.2s ease;
     }
 
     .boxes {
@@ -175,17 +174,17 @@
     .overlay {
       position: absolute;
       inset: 0;
-      z-index: 10;
+      z-index: 5;
       display: grid;
       place-content: center;
       text-align: center;
       gap: 10px;
       padding: 18px;
-      background: rgba(10, 20, 17, 0.85);
+      background: rgba(10, 20, 17, 0.82);
       backdrop-filter: blur(3px);
     }
 
-    .overlay.hidden { display: none !important; }
+    .overlay.hidden { display: none; }
 
     .overlay-title {
       margin: 0;
@@ -294,7 +293,7 @@
     .modal {
       position: fixed;
       inset: 0;
-      z-index: 30;
+      z-index: 20;
       display: none;
       place-items: center;
       padding: 18px;
@@ -384,7 +383,7 @@
       <div class="overlay" id="start-overlay">
         <h2 class="overlay-title">Gogogo tres tiradas</h2>
         <p class="overlay-sub">Anota que no se te pasen eh</p>
-        <button type="button" class="btn-primary" id="play-btn" onclick="window.__clawStart && window.__clawStart()">Jugar</button>
+        <button type="button" class="btn-primary" id="play-btn">Jugar</button>
       </div>
     </section>
 
@@ -426,21 +425,13 @@
         signature: "— Pato Amarillo"
       };
 
-      function decodeHashData() {
+      function loadGiftData() {
         try {
           const hash = window.location.hash || "";
           const match = hash.match(/data=([^&]+)/);
           if (!match) return DEFAULT_DATA;
-
-          let b64 = decodeURIComponent(match[1]).replace(/-/g, "+").replace(/_/g, "/");
-          while (b64.length % 4) b64 += "=";
-
-          const bin = atob(b64);
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          const json = new TextDecoder().decode(bytes);
+          const json = decodeURIComponent(escape(atob(match[1])));
           const parsed = JSON.parse(json);
-
           return {
             title: typeof parsed.title === "string" ? parsed.title : DEFAULT_DATA.title,
             gifts: Array.isArray(parsed.gifts) && parsed.gifts.length === 3
@@ -458,12 +449,13 @@
         }
       }
 
-      const giftData = decodeHashData();
+      const giftData = loadGiftData();
 
       const el = {
         title: document.getElementById("recipient-title"),
         credits: document.getElementById("credits-count"),
         prizes: document.getElementById("prizes-count"),
+        stage: document.querySelector(".glass-stage"),
         claw: document.getElementById("claw"),
         cable: document.getElementById("cable"),
         boxes: Array.from(document.querySelectorAll(".gift-box")),
@@ -496,12 +488,12 @@
       function updateHud() {
         const count = claimed.filter(Boolean).length;
         el.credits.textContent = String(credits);
-        el.prizes.textContent = count + "/3";
+        el.prizes.textContent = `${count}/3`;
       }
 
       function setClawPercent(pct) {
         const clamped = Math.max(14, Math.min(86, pct));
-        el.claw.style.left = clamped + "%";
+        el.claw.style.left = `${clamped}%`;
       }
 
       function stopSweep() {
@@ -514,8 +506,7 @@
 
       function startSweep() {
         stopSweep();
-        busy = false;
-        if (credits <= 0) credits = 3;
+        if (busy || credits <= 0) return;
         sweeping = true;
         sweepStart = performance.now();
         el.leverBtn.disabled = false;
@@ -529,11 +520,6 @@
         }
         rafId = requestAnimationFrame(tick);
       }
-
-      window.__clawStart = function () {
-        el.overlay.classList.add("hidden");
-        startSweep();
-      };
 
       function pickTargetBoxIndex() {
         const currentLeft = parseFloat(el.claw.style.left) || 50;
@@ -600,7 +586,11 @@
         el.overlay.classList.remove("hidden");
       }
 
-      el.playBtn.addEventListener("click", window.__clawStart);
+      el.playBtn.addEventListener("click", () => {
+        el.overlay.classList.add("hidden");
+        startSweep();
+      });
+
       el.leverBtn.addEventListener("click", pullLever);
 
       document.addEventListener("keydown", (e) => {
