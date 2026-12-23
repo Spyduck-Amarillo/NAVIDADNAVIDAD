@@ -39,6 +39,7 @@
     .font-arcade { font-family: 'Fredoka', cursive, sans-serif; }
     .font-hand { font-family: 'Caveat', cursive, sans-serif; }
 
+    /* Festive Neon Glows */
     .glow-crimson {
       box-shadow: 0 0 12px rgba(225, 29, 72, 0.65), 0 0 28px rgba(225, 29, 72, 0.3);
     }
@@ -52,6 +53,7 @@
       text-shadow: 0 0 10px rgba(251, 191, 36, 0.85), 0 0 22px rgba(245, 158, 11, 0.5);
     }
 
+    /* Christmas Arcade Cabinet Frame */
     .cabinet {
       background: linear-gradient(180deg, #123c2f 0%, #0b241d 48%, #2a0d16 100%);
       border: 3px solid rgba(251, 191, 36, 0.75);
@@ -92,6 +94,7 @@
       to { opacity: 1; transform: scale(1.22); }
     }
 
+    /* Glass Stage */
     .glass-stage {
       position: relative;
       overflow: hidden;
@@ -111,6 +114,7 @@
       z-index: 1;
     }
 
+    /* Background non-grabbable decorations */
     .bg-decor {
       position: absolute;
       pointer-events: none;
@@ -135,6 +139,7 @@
       100% { transform: translateY(330px) translateX(14px); opacity: 0; }
     }
 
+    /* Claw Assembly */
     .claw-rail {
       position: absolute;
       top: 12px;
@@ -180,6 +185,7 @@
     .claw-closed .claw-arm-left { transform: rotate(-4deg); }
     .claw-closed .claw-arm-right { transform: rotate(4deg); }
 
+    /* Catchable Christmas Gift Boxes */
     .gift-box {
       position: absolute;
       bottom: 18px;
@@ -199,4 +205,1088 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+      border: 2px solid rgba(254, 243, 199, 0.65);
+      animation: boxFloat 3s ease-in-out infinite;
+    }
+    .gift-box:nth-child(2) .gift-box-inner { animation-delay: 0.4s; }
+    .gift-box:nth-child(3) .gift-box-inner { animation-delay: 0.8s; }
+
+    @keyframes boxFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Arcade Buttons */
+    .arcade-btn {
+      position: relative;
+      border-radius: 9999px;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      user-select: none;
+    }
+    .arcade-btn:active:not(:disabled) {
+      transform: translateY(3px) scale(0.97);
+    }
+    .arcade-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    .btn-xmas {
+      background: linear-gradient(180deg, #fb7185 0%, #be123c 100%);
+      border: 3px solid #fef3c7;
+      box-shadow: 0 6px 0 #6b0f26, 0 0 24px rgba(225, 29, 72, 0.65);
+    }
+    .btn-xmas:active:not(:disabled),
+    .btn-xmas.is-pressed {
+      transform: translateY(4px) scale(0.97);
+      box-shadow: 0 2px 0 #6b0f26, 0 0 18px rgba(251, 191, 36, 0.85);
+    }
+
+    .btn-pine {
+      background: linear-gradient(180deg, #34d399 0%, #047857 100%);
+      border: 2px solid #d1fae5;
+      box-shadow: 0 5px 0 #064e3b, 0 0 16px rgba(16, 185, 129, 0.45);
+    }
+    .btn-pine:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #064e3b;
+    }
+
+    /* Arcade Joystick Lever (oval dark base, periwinkle shaft, pastel-yellow sphere knob) */
+    .joystick-base {
+      width: 66px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 45%, #0f172a 0%, #020617 75%, #000000 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.5);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 38px;
+    }
+
+    .joystick-shaft {
+      position: absolute;
+      bottom: 9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(0deg);
+      transform-origin: bottom center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .joystick-base.pulled .joystick-shaft {
+      transform: translateX(-50%) rotate(22deg) scaleY(0.84);
+    }
+
+    .joystick-stick {
+      width: 11px;
+      height: 44px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #93a8f8 0%, #6379e6 38%, #4858c9 72%, #313b99 100%);
+      box-shadow: inset 2px 0 3px rgba(255, 255, 255, 0.35), 2px 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .joystick-ball {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 34% 28%, #fffbe6 0%, #fef08a 38%, #facc15 78%, #d9a00f 100%);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4), 0 0 12px rgba(254, 240, 138, 0.45);
+      margin-bottom: -5px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Sunburst Final Victory Screen (Cozy Christmas Palette) */
+    .sunburst-card {
+      position: relative;
+      overflow: hidden;
+      background: #142b22;
+      border: 2px solid rgba(212, 175, 55, 0.6);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.22), 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+
+    .sunburst-rays {
+      position: absolute;
+      inset: -45%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        #16382b 0deg 15deg,
+        #1e4a38 15deg 30deg,
+        #5e1d2a 30deg 45deg,
+        #471620 45deg 60deg,
+        #3d3522 60deg 75deg,
+        #224938 75deg 90deg
+      );
+      opacity: 0.96;
+      animation: raysSpin 52s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes raysSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .sunburst-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.08) 0%, rgba(7, 20, 15, 0.56) 100%);
+      pointer-events: none;
+    }
+
+    .jackpot-sparkle {
+      position: absolute;
+      color: #fef08a;
+      font-size: 16px;
+      pointer-events: none;
+      text-shadow: 0 0 10px rgba(254, 240, 138, 0.95);
+      animation: sparkleTwinkle 2.2s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+
+    @keyframes sparkleTwinkle {
+      from { opacity: 0.35; transform: scale(0.75) rotate(0deg); }
+      to { opacity: 1; transform: scale(1.2) rotate(18deg); }
+    }
+
+    .btn-cyan-outline {
+      background: rgba(15, 23, 42, 0.55);
+      border: 2.5px solid #22d3ee;
+      color: #67e8f9;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.55), inset 0 0 10px rgba(34, 211, 238, 0.25);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-cyan-outline:hover {
+      background: rgba(34, 211, 238, 0.18);
+      color: #ecfeff;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.8), inset 0 0 12px rgba(34, 211, 238, 0.35);
+    }
+
+    /* Polaroid style */
+    .polaroid {
+      background: #fefefe;
+      padding: 12px 12px 34px 12px;
+      border-radius: 6px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.55);
+      transform: rotate(-2deg);
+      transition: transform 0.3s ease;
+    }
+    .polaroid:hover { transform: rotate(0deg) scale(1.02); }
+
+    /* Modal reveal animation */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.75) translateY(20px); }
+      70% { opacity: 1; transform: scale(1.04) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in { animation: popIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between min-h-screen px-3 py-4 sm:py-6">
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] hidden px-5 py-2.5 rounded-full bg-emerald-400 text-slate-950 font-semibold text-sm shadow-2xl transition-all">
+    ¡Listo!
+  </div>
+
+  <!-- Top Utility Bar (TEMPORAL: ocultar o quitar cuando esté listo el link final) -->
+  <header id="utility-bar" class="w-full max-w-lg flex items-center justify-end gap-2 mb-3 z-20">
+    <button id="btn-toggle-creator" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-200 backdrop-blur transition">
+      ✨ Crear mi propia máquina
+    </button>
+    <button id="btn-mute" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur flex items-center gap-1.5 transition" aria-label="Silenciar o activar sonido">
+      <span id="mute-icon">🔊</span>
+      <span id="mute-label">Sonido</span>
+    </button>
+  </header>
+
+  <!-- ==================== CREATOR / EDITOR MODE (TEMPORAL) ==================== -->
+  <main id="creator-view" class="w-full max-w-lg hidden flex-1 flex flex-col justify-center">
+    <div class="cabinet rounded-3xl p-5 sm:p-6">
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/25 border border-amber-300/40 text-amber-200 text-xs font-semibold mb-2">
+          🎄 Creador temporal · Sin registro
+        </div>
+        <h1 class="font-arcade text-2xl sm:text-3xl font-bold text-white text-glow-gold">
+          Máquina de Gancho Navideña
+        </h1>
+        <p class="text-sm text-emerald-100/90 mt-1">
+          Prepará 3 regalos fijos: quien reciba el link <strong>siempre gana los 3</strong> y cierra con confeti.
+        </p>
+      </div>
+
+      <form id="creator-form" class="space-y-4">
+        <!-- Title / Recipient -->
+        <div>
+          <label for="input-title" class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">
+            Título o nombre de quien lo recibe
+          </label>
+          <input id="input-title" type="text" maxlength="40" placeholder="Ej: Para chimp canario"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/70 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 text-sm" />
+        </div>
+
+        <!-- 3 Gifts -->
+        <div class="space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-rose-300">Los 3 regalos predeterminados</p>
+
+          <!-- Gift 1 -->
+          <div class="p-3 rounded-2xl bg-white/5 border border-rose-400/30 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-rose-600 text-xs font-bold flex items-center justify-center shrink-0">1</span>
+              <input id="g1-label" type="text" maxlength="20" placeholder="Referencia interna (no se muestra al abrir)"
+                class="w-full px-3 py-1.5 rounded-lg bg-slate-950/70 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-rose-400 text-sm" />
+            </div>
+            <textarea id="g1-msg" rows="2" maxlength="260" placeholder="Mensaje o código del regalo 1..."
+              class="w-full px-3 py-2 rounded-lg bg-slate-950/70 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-rose-400 text-sm resize-none"></textarea>
+          </div>
+
+          <!-- Gift 2 -->
+          <div class="p-3 rounded-2xl bg-white/5 border border-emerald-400/30 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+              <input id="g2-label" type="text" maxlength="20" placeholder="Referencia interna (no se muestra al abrir)"
+                class="w-full px-3 py-1.5 rounded-lg bg-slate-950/70 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 text-sm" />
+            </div>
+            <textarea id="g2-msg" rows="2" maxlength="260" placeholder="Mensaje o código del regalo 2..."
+              class="w-full px-3 py-2 rounded-lg bg-slate-950/70 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 text-sm resize-none"></textarea>
+          </div>
+
+          <!-- Gift 3 -->
+          <div class="p-3 rounded-2xl bg-white/5 border border-amber-400/30 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0">3</span>
+              <input id="g3-label" type="text" maxlength="20" placeholder="Referencia interna (no se muestra al abrir)"
+                class="w-full px-3 py-1.5 rounded-lg bg-slate-950/70 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 text-sm" />
+            </div>
+            <textarea id="g3-msg" rows="2" maxlength="260" placeholder="Mensaje o código del regalo 3..."
+              class="w-full px-3 py-2 rounded-lg bg-slate-950/70 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 text-sm resize-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Final Message -->
+        <div>
+          <label for="input-final" class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">
+            Mensaje final (debajo de "Feliz feliz nabilzpap!!")
+          </label>
+          <textarea id="input-final" rows="3" maxlength="320" placeholder="Escribí tu mensaje final..."
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 text-sm resize-none"></textarea>
+        </div>
+
+        <!-- Signature -->
+        <div>
+          <label for="input-signature" class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">
+            Firma final
+          </label>
+          <input id="input-signature" type="text" maxlength="40" placeholder="— Pato Amarillo"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 text-sm" />
+        </div>
+
+        <!-- Optional Photo URL -->
+        <div>
+          <label for="input-photo" class="block text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-1">
+            Link de foto Polaroid (opcional)
+          </label>
+          <input id="input-photo" type="url" placeholder="https://... (dejalo vacío si no querés foto)"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-950/70 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 text-sm" />
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <button type="button" id="btn-preview"
+            class="w-full py-3 rounded-xl font-arcade font-bold text-sm bg-white/10 hover:bg-white/20 border border-amber-300/40 text-amber-200 transition">
+            👀 Vista previa
+          </button>
+          <button type="button" id="btn-generate"
+            class="w-full py-3 rounded-xl font-arcade font-bold text-sm bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400 text-slate-950 shadow-lg hover:brightness-110 transition">
+            🔗 Generar link y copiar
+          </button>
+        </div>
+
+        <!-- Generated Link Box -->
+        <div id="share-box" class="hidden mt-3 p-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 space-y-2">
+          <p class="text-xs text-emerald-200 font-semibold">¡Link listo para enviar!</p>
+          <div class="flex gap-2">
+            <input id="share-url-input" readonly class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-white/10 text-xs text-slate-200" />
+            <button type="button" id="btn-copy-again" class="px-3 py-1.5 rounded-lg bg-emerald-400 text-slate-950 text-xs font-bold shrink-0">
+              Copiar
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- ==================== PLAYER / GIFT MODE ==================== -->
+  <main id="player-view" class="w-full max-w-md flex-1 flex flex-col items-center justify-center">
+    <div id="cabinet-shell" class="cabinet w-full rounded-[2rem] p-3.5 sm:p-4 relative">
+      <!-- Marquee Lights Header (sin texto CLAW GIFT) -->
+      <div class="flex items-center justify-between px-2 mb-2">
+        <div class="flex gap-1.5">
+          <span class="marquee-bulb"></span>
+          <span class="marquee-bulb"></span>
+          <span class="marquee-bulb"></span>
+        </div>
+        <div class="flex gap-1.5">
+          <span class="marquee-bulb"></span>
+          <span class="marquee-bulb"></span>
+          <span class="marquee-bulb"></span>
+        </div>
+      </div>
+
+      <!-- Title Banner -->
+      <div class="bg-slate-950/80 border border-amber-400/50 rounded-2xl py-2 px-3 text-center mb-3 shadow-inner">
+        <h2 id="player-title" class="font-arcade text-xl sm:text-2xl font-bold text-white text-glow-gold truncate">
+          Para chimp canario
+        </h2>
+      </div>
+
+      <!-- Coins & Status Row -->
+      <div class="flex items-center justify-between px-2 mb-2 text-xs font-semibold">
+        <div class="flex items-center gap-1.5 bg-slate-950/75 px-3 py-1.5 rounded-full border border-amber-400/40">
+          <span class="text-amber-300">🎄 Fichas:</span>
+          <span id="coins-display" class="flex items-center gap-1 text-base leading-none">
+            🪙🪙🪙
+          </span>
+        </div>
+        <div class="bg-slate-950/75 px-3 py-1.5 rounded-full border border-emerald-400/40 text-emerald-200">
+          Premios: <span id="prizes-count" class="font-bold text-white">0</span>/3
+        </div>
+      </div>
+
+      <!-- Glass Machine Stage -->
+      <div id="glass-stage" class="glass-stage w-full h-[300px] sm:h-[320px] rounded-2xl mb-3">
+        <div class="glass-grid"></div>
+
+        <!-- Snowflakes -->
+        <span class="snow-dot w-1.5 h-1.5" style="left: 12%; animation-duration: 5.5s; animation-delay: 0s;"></span>
+        <span class="snow-dot w-2 h-2" style="left: 34%; animation-duration: 6.8s; animation-delay: 1.2s;"></span>
+        <span class="snow-dot w-1.5 h-1.5" style="left: 58%; animation-duration: 5.9s; animation-delay: 2.3s;"></span>
+        <span class="snow-dot w-2 h-2" style="left: 79%; animation-duration: 7.2s; animation-delay: 0.7s;"></span>
+        <span class="snow-dot w-1 h-1" style="left: 91%; animation-duration: 6.1s; animation-delay: 3s;"></span>
+
+        <!-- Non-grabbable Background Decorations (plushies & mini boxes) -->
+        <svg class="bg-decor" style="left: 6%; bottom: 42px; width: 46px; height: 46px;" viewBox="0 0 64 64" aria-hidden="true">
+          <!-- Mini pine tree -->
+          <polygon points="32,6 14,28 50,28" fill="#15803d" />
+          <polygon points="32,20 11,44 53,44" fill="#166534" />
+          <rect x="27" y="44" width="10" height="12" rx="2" fill="#78350f" />
+          <circle cx="32" cy="10" r="3" fill="#fde047" />
+        </svg>
+
+        <svg class="bg-decor" style="left: 32%; bottom: 52px; width: 52px; height: 52px;" viewBox="0 0 64 64" aria-hidden="true">
+          <!-- Teddy plushie -->
+          <circle cx="18" cy="18" r="8" fill="#92400e" />
+          <circle cx="46" cy="18" r="8" fill="#92400e" />
+          <circle cx="32" cy="26" r="15" fill="#b45309" />
+          <ellipse cx="32" cy="46" rx="14" ry="12" fill="#92400e" />
+          <circle cx="27" cy="24" r="2.2" fill="#0f172a" />
+          <circle cx="37" cy="24" r="2.2" fill="#0f172a" />
+          <circle cx="32" cy="29" r="3.2" fill="#451a03" />
+        </svg>
+
+        <svg class="bg-decor" style="left: 62%; bottom: 50px; width: 48px; height: 48px;" viewBox="0 0 64 64" aria-hidden="true">
+          <!-- Snowman plushie -->
+          <circle cx="32" cy="45" r="14" fill="#e2e8f0" />
+          <circle cx="32" cy="24" r="10" fill="#f8fafc" />
+          <polygon points="32,24 44,26 32,28" fill="#f97316" />
+          <rect x="22" y="10" width="20" height="5" rx="2" fill="#be123c" />
+          <rect x="25" y="4" width="14" height="8" rx="2" fill="#be123c" />
+        </svg>
+
+        <div class="bg-decor rounded-md border border-amber-200/40" style="right: 5%; bottom: 48px; width: 34px; height: 34px; background: linear-gradient(135deg, #9f1239, #4c0519);"></div>
+
+        <!-- Top rail -->
+        <div class="claw-rail"></div>
+
+        <!-- Claw carriage -->
+        <div id="claw-carriage" class="claw-carriage claw-open" style="left: 50%;">
+          <div class="w-9 h-4 rounded-b-lg bg-gradient-to-b from-amber-200 to-amber-500 border border-amber-100 shadow"></div>
+          <div id="claw-cable" class="claw-cable"></div>
+          <!-- Claw Head SVG -->
+          <div class="relative flex flex-col items-center -mt-1">
+            <div class="w-7 h-5 rounded-md bg-gradient-to-b from-rose-300 to-rose-600 border border-amber-200 shadow-md z-10"></div>
+            <svg width="64" height="44" viewBox="0 0 64 44" class="-mt-1 overflow-visible">
+              <g class="claw-arm-left">
+                <path d="M 24 4 L 8 24 L 22 40" fill="none" stroke="#fef3c7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 24 4 L 8 24 L 22 40" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <g class="claw-arm-right">
+                <path d="M 40 4 L 56 24 L 42 40" fill="none" stroke="#fef3c7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 40 4 L 56 24 L 42 40" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+            <!-- Carried gift placeholder attached inside claw -->
+            <div id="carried-gift" class="hidden -mt-7"></div>
+          </div>
+        </div>
+
+        <!-- Prize chute visual on bottom -->
+        <div class="absolute bottom-0 left-0 w-full h-4 bg-gradient-to-r from-rose-700/60 via-amber-400/40 to-emerald-700/60 border-t border-amber-200/30 z-10"></div>
+
+        <!-- 3 Catchable Christmas Gift Boxes -->
+        <div id="boxes-layer" class="absolute inset-0"></div>
+
+        <!-- Overlay: Start -->
+        <div id="start-overlay" class="absolute inset-0 bg-slate-950/75 backdrop-blur-[2px] z-30 flex flex-col items-center justify-center p-4 text-center">
+          <p class="font-arcade text-xl text-amber-300 text-glow-gold mb-1">Gogogo tres tiradas</p>
+          <p class="text-xs sm:text-sm text-emerald-100 mb-4 max-w-[240px]">Anota que no se te pasen eh</p>
+          <button id="btn-start-game" class="arcade-btn btn-xmas text-white px-8 py-3 text-base">
+            Jugar
+          </button>
+        </div>
+      </div>
+
+      <!-- Arcade Control Deck + Joystick Lever -->
+      <div class="bg-slate-950/65 border border-amber-300/20 rounded-2xl px-4 py-3.5 flex items-center justify-center gap-4">
+        <div id="joystick-lever" class="joystick-base" aria-hidden="true">
+          <div class="joystick-shaft">
+            <div class="joystick-ball"></div>
+            <div class="joystick-stick"></div>
+          </div>
+        </div>
+        <button id="btn-drop" class="arcade-btn btn-xmas flex-1 max-w-[230px] text-white h-14 px-5 text-base sm:text-lg tracking-wider" disabled>
+          Jala la palanca
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== GIFT REVEAL MODAL ==================== -->
+  <div id="reveal-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="animate-pop-in w-full max-w-sm rounded-3xl p-6 text-center bg-gradient-to-b from-[#164e3b] to-[#2c0d16] border-2 border-amber-300 glow-gold">
+      <div class="text-4xl mb-3">🎁</div>
+      <p id="reveal-msg" class="text-slate-100 text-base leading-relaxed bg-black/35 border border-amber-200/20 rounded-2xl p-4 mb-5 whitespace-pre-wrap"></p>
+      <button id="btn-next-turn" class="arcade-btn btn-xmas w-full py-3 text-white text-base">
+        Seguir jugando
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== JACKPOT FINALE MODAL ==================== -->
+  <div id="jackpot-modal" class="fixed inset-0 z-50 hidden bg-slate-950/88 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="sunburst-card animate-pop-in w-full max-w-sm rounded-3xl px-6 py-8 text-center my-auto">
+      <div class="sunburst-rays" aria-hidden="true"></div>
+      <div class="sunburst-vignette" aria-hidden="true"></div>
+
+      <!-- Sparkling four-point stars -->
+      <span class="jackpot-sparkle" style="top: 8%; left: 10%; animation-delay: 0s;">✦</span>
+      <span class="jackpot-sparkle" style="top: 14%; right: 12%; animation-delay: 0.6s; font-size: 20px;">✦</span>
+      <span class="jackpot-sparkle" style="top: 48%; left: 6%; animation-delay: 1.1s; font-size: 14px;">✦</span>
+      <span class="jackpot-sparkle" style="bottom: 24%; right: 8%; animation-delay: 0.3s; font-size: 18px;">✦</span>
+      <span class="jackpot-sparkle" style="bottom: 10%; left: 18%; animation-delay: 1.5s;">✦</span>
+
+      <div class="relative z-10">
+        <!-- Gift icon -->
+        <div class="text-4xl mb-2 drop-shadow-[0_0_12px_rgba(212,175,55,0.65)]">🎁</div>
+
+        <h3 id="jackpot-title" class="font-arcade text-4xl sm:text-[42px] font-bold leading-tight text-white mb-4" style="text-shadow: 0 3px 12px rgba(0,0,0,0.65);">
+          Feliz feliz nabilzpap!!
+        </h3>
+
+        <!-- Optional Polaroid Photo -->
+        <div id="polaroid-wrap" class="hidden flex justify-center mb-4">
+          <div class="polaroid w-44 sm:w-48">
+            <img id="polaroid-img" src="" alt="Foto recuerdo" class="w-full h-40 object-cover rounded-sm bg-slate-200"
+                 onerror="document.getElementById('polaroid-wrap').classList.add('hidden')" />
+            <p id="polaroid-caption" class="font-hand text-xl text-slate-800 mt-1.5 leading-none truncate"></p>
+          </div>
+        </div>
+
+        <p id="jackpot-msg" class="text-white text-sm sm:text-base font-medium leading-relaxed mb-4 whitespace-pre-wrap" style="text-shadow: 0 2px 8px rgba(0,0,0,0.75);"></p>
+
+        <p id="jackpot-signature" class="font-hand text-2xl sm:text-3xl italic font-bold text-amber-300 mb-6" style="text-shadow: 0 2px 10px rgba(0,0,0,0.8);">
+          — Pato Amarillo
+        </p>
+
+        <div class="flex justify-center">
+          <button id="btn-replay" class="arcade-btn btn-cyan-outline px-8 py-3 text-sm sm:text-base tracking-wide">
+            Jugar de nuevo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===================== DEFAULT DATA ===================== */
+    const DEFAULT_GIFT = {
+      title: "Para chimp canario",
+      gifts: [
+        { label: "Regalo 1", msg: "No creo que lo merezcas pero que le puedo hacer, soy un angelito." },
+        { label: "Regalo 2", msg: "PD: battlenet canjear, conseguí códigos porque sino malgastas el dinero en slop hehe." },
+        { label: "Regalo 3", msg: "yyyy todavía falta algo.. te debería llegar en 6 o 7 minutos." }
+      ],
+      finalMsg: "No creo que lo merezcas pero que le puedo hacer, soy un angelito.\nPD: battlenet canjear, conseguí códigos porque sino malgastas el dinero en slop hehe\nyyyy todavía falta algo.. te debería llegar en 6 o 7 minutos",
+      signature: "— Pato Amarillo",
+      photo: ""
+    };
+
+    const BOX_STYLES = [
+      { bg: "linear-gradient(145deg, #e11d48, #881337)", ribbon: "#fde047", pos: 20 },
+      { bg: "linear-gradient(145deg, #059669, #064e3b)", ribbon: "#fda4af", pos: 50 },
+      { bg: "linear-gradient(145deg, #d97706, #78350f)", ribbon: "#fef3c7", pos: 80 }
+    ];
+
+    /* ===================== STATE ===================== */
+    let currentData = structuredClone(DEFAULT_GIFT);
+    let audioEnabled = true;
+    let audioCtx = null;
+
+    let coinsLeft = 3;
+    let collectedCount = 0;
+    let collectedIndices = new Set();
+    let clawX = 50;
+    let clawDir = 1;
+    let clawSweepId = null;
+    let lastSweepTime = 0;
+    const CLAW_SPEED = 42;
+    let isBusy = false;
+    let gameStarted = false;
+
+    /* ===================== WEB AUDIO SYNTH ===================== */
+    function ensureAudio() {
+      if (!audioEnabled) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.12, type = "sine", vol = 0.12, delay = 0) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    const sfx = {
+      coin() {
+        playTone(987.77, 0.1, "square", 0.09, 0);
+        playTone(1318.51, 0.25, "square", 0.1, 0.08);
+      },
+      drop() {
+        playTone(440, 0.14, "sawtooth", 0.05, 0);
+        playTone(300, 0.18, "sawtooth", 0.05, 0.12);
+      },
+      grab() {
+        playTone(320, 0.08, "square", 0.08, 0);
+        playTone(520, 0.12, "triangle", 0.1, 0.06);
+      },
+      win() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, i) =>
+          playTone(n, 0.18, "triangle", 0.12, i * 0.08)
+        );
+      },
+      jackpot() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.5];
+        notes.forEach((n, i) => playTone(n, 0.24, "square", 0.08, i * 0.1));
+      }
+    };
+
+    /* ===================== CONFETTI ENGINE ===================== */
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(amount = 90) {
+      const colors = ["#e11d48", "#10b981", "#fbbf24", "#fef3c7", "#f43f5e", "#34d399"];
+      for (let i = 0; i < amount; i++) {
+        confettiPieces.push({
+          x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+          y: confettiCanvas.height * (0.15 + Math.random() * 0.2),
+          vx: (Math.random() - 0.5) * 10,
+          vy: -Math.random() * 9 - 2,
+          size: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 14,
+          life: 1
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.rot += p.vRot;
+        p.life -= 0.008;
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        cCtx.restore();
+      });
+      confettiPieces = confettiPieces.filter((p) => p.life > 0 && p.y < confettiCanvas.height + 20);
+      if (confettiPieces.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /* ===================== ENCODING / DECODING ===================== */
+    function encodePayload(obj) {
+      const json = JSON.stringify(obj);
+      return btoa(unescape(encodeURIComponent(json)));
+    }
+
+    function decodePayload(hashStr) {
+      try {
+        if (!hashStr || !hashStr.includes("data=")) return null;
+        const b64 = hashStr.split("data=")[1].split("&")[0];
+        const json = decodeURIComponent(escape(atob(b64)));
+        const parsed = JSON.parse(json);
+        if (!parsed || !Array.isArray(parsed.gifts) || parsed.gifts.length !== 3) return null;
+        return parsed;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    /* ===================== UI HELPERS ===================== */
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2600);
+    }
+
+    function copyToClipboard(text) {
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    /* ===================== VIEW SWITCHING (TEMPORAL) ===================== */
+    const creatorView = document.getElementById("creator-view");
+    const playerView = document.getElementById("player-view");
+    const btnToggleCreator = document.getElementById("btn-toggle-creator");
+
+    function showCreator() {
+      creatorView.classList.remove("hidden");
+      playerView.classList.add("hidden");
+      btnToggleCreator.textContent = "🎮 Volver a la máquina";
+      fillCreatorForm(currentData);
+    }
+
+    function showPlayer(data) {
+      currentData = data || DEFAULT_GIFT;
+      creatorView.classList.add("hidden");
+      playerView.classList.remove("hidden");
+      btnToggleCreator.textContent = "✨ Crear mi propia máquina";
+      resetGame();
+    }
+
+    btnToggleCreator.addEventListener("click", () => {
+      if (creatorView.classList.contains("hidden")) {
+        showCreator();
+      } else {
+        showPlayer(readCreatorForm());
+      }
+    });
+
+    /* Mute toggle */
+    const btnMute = document.getElementById("btn-mute");
+    btnMute.addEventListener("click", () => {
+      audioEnabled = !audioEnabled;
+      document.getElementById("mute-icon").textContent = audioEnabled ? "🔊" : "🔇";
+      document.getElementById("mute-label").textContent = audioEnabled ? "Sonido" : "Silencio";
+    });
+
+    /* ===================== CREATOR LOGIC ===================== */
+    function fillCreatorForm(d) {
+      document.getElementById("input-title").value = d.title || "";
+      document.getElementById("g1-label").value = d.gifts[0]?.label || "";
+      document.getElementById("g1-msg").value = d.gifts[0]?.msg || "";
+      document.getElementById("g2-label").value = d.gifts[1]?.label || "";
+      document.getElementById("g2-msg").value = d.gifts[1]?.msg || "";
+      document.getElementById("g3-label").value = d.gifts[2]?.label || "";
+      document.getElementById("g3-msg").value = d.gifts[2]?.msg || "";
+      document.getElementById("input-final").value = d.finalMsg || "";
+      document.getElementById("input-signature").value = d.signature || DEFAULT_GIFT.signature;
+      document.getElementById("input-photo").value = d.photo || "";
+    }
+
+    function readCreatorForm() {
+      const g1MsgRaw = document.getElementById("g1-msg").value;
+      const g2MsgRaw = document.getElementById("g2-msg").value;
+      const g3MsgRaw = document.getElementById("g3-msg").value;
+      const finalMsgRaw = document.getElementById("input-final").value;
+      return {
+        title: document.getElementById("input-title").value.trim() || DEFAULT_GIFT.title,
+        gifts: [
+          {
+            label: document.getElementById("g1-label").value.trim() || "Regalo 1",
+            msg: g1MsgRaw !== "" ? g1MsgRaw : DEFAULT_GIFT.gifts[0].msg
+          },
+          {
+            label: document.getElementById("g2-label").value.trim() || "Regalo 2",
+            msg: g2MsgRaw !== "" ? g2MsgRaw : DEFAULT_GIFT.gifts[1].msg
+          },
+          {
+            label: document.getElementById("g3-label").value.trim() || "Regalo 3",
+            msg: g3MsgRaw !== "" ? g3MsgRaw : DEFAULT_GIFT.gifts[2].msg
+          }
+        ],
+        finalMsg: finalMsgRaw !== "" ? finalMsgRaw : DEFAULT_GIFT.finalMsg,
+        signature: document.getElementById("input-signature").value.trim() || DEFAULT_GIFT.signature,
+        photo: document.getElementById("input-photo").value.trim()
+      };
+    }
+
+    document.getElementById("btn-preview").addEventListener("click", () => {
+      showPlayer(readCreatorForm());
+    });
+
+    document.getElementById("btn-generate").addEventListener("click", () => {
+      const data = readCreatorForm();
+      const base = window.location.href.split("#")[0];
+      const url = `${base}#data=${encodePayload(data)}`;
+      document.getElementById("share-url-input").value = url;
+      document.getElementById("share-box").classList.remove("hidden");
+      const ok = copyToClipboard(url);
+      showToast(ok ? "¡Link copiado al portapapeles!" : "¡Link generado!");
+    });
+
+    document.getElementById("btn-copy-again").addEventListener("click", () => {
+      const url = document.getElementById("share-url-input").value;
+      if (url) {
+        copyToClipboard(url);
+        showToast("¡Link copiado!");
+      }
+    });
+
+    /* ===================== PLAYER / CLAW MACHINE LOGIC ===================== */
+    const clawCarriage = document.getElementById("claw-carriage");
+    const clawCable = document.getElementById("claw-cable");
+    const carriedGift = document.getElementById("carried-gift");
+    const boxesLayer = document.getElementById("boxes-layer");
+    const startOverlay = document.getElementById("start-overlay");
+    const cabinetShell = document.getElementById("cabinet-shell");
+    const joystickLever = document.getElementById("joystick-lever");
+
+    const btnDrop = document.getElementById("btn-drop");
+    const btnStartGame = document.getElementById("btn-start-game");
+
+    function startClawSweep() {
+      stopClawSweep();
+      lastSweepTime = performance.now();
+      function step(now) {
+        const dt = Math.min((now - lastSweepTime) / 1000, 0.05);
+        lastSweepTime = now;
+        if (gameStarted && !isBusy && coinsLeft > 0) {
+          clawX += clawDir * CLAW_SPEED * dt;
+          if (clawX >= 85) {
+            clawX = 85;
+            clawDir = -1;
+          } else if (clawX <= 15) {
+            clawX = 15;
+            clawDir = 1;
+          }
+          clawCarriage.style.left = `${clawX}%`;
+        }
+        clawSweepId = requestAnimationFrame(step);
+      }
+      clawSweepId = requestAnimationFrame(step);
+    }
+
+    function stopClawSweep() {
+      if (clawSweepId) {
+        cancelAnimationFrame(clawSweepId);
+        clawSweepId = null;
+      }
+    }
+
+    function createBoxHTML(index) {
+      const st = BOX_STYLES[index];
+      return `
+        <div class="gift-box-inner" style="background: ${st.bg};">
+          <div style="position:absolute;inset:0;display:flex;justify-content:center;pointer-events:none;">
+            <div style="width:12px;height:100%;background:${st.ribbon};opacity:0.92;"></div>
+          </div>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;">
+            <div style="height:10px;width:100%;background:${st.ribbon};opacity:0.92;"></div>
+          </div>
+          <span class="relative z-10 text-sm bg-slate-950/55 text-amber-200 px-2 py-0.5 rounded-full shadow">
+            🎁
+          </span>
+        </div>
+      `;
+    }
+
+    function renderBoxes() {
+      boxesLayer.innerHTML = "";
+      currentData.gifts.forEach((_, i) => {
+        const el = document.createElement("div");
+        el.id = `gift-box-${i}`;
+        el.className = "gift-box";
+        el.style.left = `${BOX_STYLES[i].pos}%`;
+        el.innerHTML = createBoxHTML(i);
+        boxesLayer.appendChild(el);
+      });
+    }
+
+    function updateHUD() {
+      document.getElementById("player-title").textContent = currentData.title || DEFAULT_GIFT.title;
+      document.getElementById("coins-display").textContent = coinsLeft > 0 ? "🪙".repeat(coinsLeft) : "0";
+      document.getElementById("prizes-count").textContent = collectedCount;
+    }
+
+    function setControlsEnabled(enabled) {
+      btnDrop.disabled = !enabled;
+    }
+
+    function resetGame() {
+      stopClawSweep();
+      coinsLeft = 3;
+      collectedCount = 0;
+      collectedIndices.clear();
+      clawX = 50;
+      clawDir = 1;
+      isBusy = false;
+      gameStarted = false;
+      clawCarriage.style.transition = "none";
+      clawCarriage.style.left = "50%";
+      clawCable.style.height = "32px";
+      clawCarriage.classList.add("claw-open");
+      clawCarriage.classList.remove("claw-closed");
+      carriedGift.classList.add("hidden");
+      carriedGift.innerHTML = "";
+      joystickLever.classList.remove("pulled");
+      cabinetShell.classList.remove("jackpot-flash");
+      startOverlay.classList.remove("hidden");
+      document.getElementById("reveal-modal").classList.add("hidden");
+      document.getElementById("jackpot-modal").classList.add("hidden");
+      setControlsEnabled(false);
+      renderBoxes();
+      updateHUD();
+    }
+
+    btnStartGame.addEventListener("click", () => {
+      sfx.coin();
+      gameStarted = true;
+      startOverlay.classList.add("hidden");
+      setControlsEnabled(true);
+      startClawSweep();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (playerView.classList.contains("hidden")) return;
+      if (e.key === " " || e.key === "Enter") {
+        if (!startOverlay.classList.contains("hidden")) return;
+        if (!isBusy && coinsLeft > 0 && document.getElementById("reveal-modal").classList.contains("hidden")) {
+          e.preventDefault();
+          dropClaw();
+        }
+      }
+    });
+
+    function wait(ms) {
+      return new Promise((res) => setTimeout(res, ms));
+    }
+
+    function findClosestRemainingBox() {
+      let bestIdx = -1;
+      let bestDist = Infinity;
+      for (let i = 0; i < BOX_STYLES.length; i++) {
+        if (collectedIndices.has(i)) continue;
+        const dist = Math.abs(BOX_STYLES[i].pos - clawX);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      }
+      return bestIdx;
+    }
+
+    async function dropClaw() {
+      if (!gameStarted || isBusy || coinsLeft <= 0 || collectedCount >= 3) return;
+      isBusy = true;
+      stopClawSweep();
+      setControlsEnabled(false);
+
+      // Pull joystick lever down
+      joystickLever.classList.add("pulled");
+      btnDrop.classList.add("is-pressed");
+
+      const targetIdx = findClosestRemainingBox();
+      if (targetIdx === -1) return;
+      const targetX = BOX_STYLES[targetIdx].pos;
+      const targetBox = document.getElementById(`gift-box-${targetIdx}`);
+
+      coinsLeft--;
+      updateHUD();
+
+      clawCarriage.style.transition = "left 0.35s cubic-bezier(0.22, 1, 0.36, 1)";
+      clawX = targetX;
+      clawCarriage.style.left = `${targetX}%`;
+      sfx.drop();
+      await wait(380);
+
+      clawCable.style.height = "168px";
+      await wait(620);
+
+      clawCarriage.classList.remove("claw-open");
+      clawCarriage.classList.add("claw-closed");
+      sfx.grab();
+      await wait(240);
+
+      if (targetBox) targetBox.style.opacity = "0";
+      carriedGift.innerHTML = `<div class="w-16 h-16">${createBoxHTML(targetIdx)}</div>`;
+      carriedGift.classList.remove("hidden");
+
+      clawCable.style.height = "32px";
+      await wait(620);
+
+      clawCarriage.style.transition = "left 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+      clawX = 16;
+      clawCarriage.style.left = "16%";
+      await wait(480);
+
+      carriedGift.classList.add("hidden");
+      clawCarriage.classList.add("claw-open");
+      clawCarriage.classList.remove("claw-closed");
+      clawCarriage.style.transition = "none";
+
+      joystickLever.classList.remove("pulled");
+      btnDrop.classList.remove("is-pressed");
+
+      collectedIndices.add(targetIdx);
+      collectedCount++;
+      updateHUD();
+
+      sfx.win();
+      launchConfetti(65);
+      showRevealModal(targetIdx);
+      isBusy = false;
+    }
+
+    btnDrop.addEventListener("click", dropClaw);
+
+    function showRevealModal(idx) {
+      const gift = currentData.gifts[idx];
+      // Solo el mensaje que pusiste, sin etiquetas tipo "Cena" o "Cine"
+      document.getElementById("reveal-msg").textContent = gift.msg;
+      document.getElementById("btn-next-turn").textContent =
+        collectedCount < 3 ? "Seguir jugando" : "🎄 Ver final";
+      document.getElementById("reveal-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-next-turn").addEventListener("click", () => {
+      document.getElementById("reveal-modal").classList.add("hidden");
+      if (collectedCount >= 3) {
+        stopClawSweep();
+        showJackpotFinale();
+      } else {
+        setControlsEnabled(true);
+        startClawSweep();
+      }
+    });
+
+    function showJackpotFinale() {
+      cabinetShell.classList.add("jackpot-flash");
+      sfx.jackpot();
+      launchConfetti(140);
+      setTimeout(() => launchConfetti(90), 500);
+
+      document.getElementById("jackpot-title").textContent = "Feliz feliz nabilzpap!!";
+      document.getElementById("jackpot-msg").textContent =
+        currentData.finalMsg !== undefined && currentData.finalMsg !== ""
+          ? currentData.finalMsg
+          : DEFAULT_GIFT.finalMsg;
+      document.getElementById("jackpot-signature").textContent = currentData.signature || DEFAULT_GIFT.signature;
+
+      const polaroidWrap = document.getElementById("polaroid-wrap");
+      const polaroidImg = document.getElementById("polaroid-img");
+      if (currentData.photo) {
+        polaroidImg.src = currentData.photo;
+        document.getElementById("polaroid-caption").textContent = currentData.title || "Recuerdo 🎄";
+        polaroidWrap.classList.remove("hidden");
+      } else {
+        polaroidWrap.classList.add("hidden");
+      }
+
+      document.getElementById("jackpot-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-replay").addEventListener("click", resetGame);
+
+    /* ===================== INIT ===================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      const decoded = decodePayload(window.location.hash);
+      if (decoded) {
+        showPlayer(decoded);
+      } else {
+        showPlayer(DEFAULT_GIFT);
+      }
+    });
+  </script>
+</body>
+</html>
